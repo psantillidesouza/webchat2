@@ -1,0 +1,100 @@
+            // Se topAnchor estiver vazio, usa threadBanner como fallback
+            var adUnitPath = (topAnchor && topAnchor !== '' && topAnchor !== '(vazio)') 
+                             ? topAnchor 
+                             : (threadBanner || '/23020239713/infinitoverso.com/infinitoverso.com_content1_v2');
+            
+            console.log('🎯 Ad Unit Path escolhido:', adUnitPath);
+            console.log('🔍 Origem:', 
+              (topAnchor && topAnchor !== '' && topAnchor !== '(vazio)') ? 'topAnchor (painel)' :
+              threadBanner ? 'threadBanner (fallback)' : 'padrão'
+            );
+            
+            var adSlot = document.getElementById('top-banner-ad-slot');
+            console.log('🔍 Container encontrado:', adSlot ? '✅ Sim' : '❌ Não');
+            
+            if (!adSlot) {
+              console.error('❌ Container #top-banner-ad-slot não encontrado!');
+              return;
+            }
+            
+            // Verifica se já existe um slot definido para este div
+            var existingSlots = googletag.pubads().getSlots();
+            var alreadyDefined = existingSlots.some(function(s) {
+              return s.getSlotElementId() === 'top-banner-ad-slot';
+            });
+            
+            if (alreadyDefined) {
+              console.warn('⚠️ Slot já definido anteriormente. Pulando definição duplicada.');
+              console.log('🔄 Tentando refresh do slot existente...');
+              googletag.pubads().refresh(existingSlots.filter(function(s) {
+                return s.getSlotElementId() === 'top-banner-ad-slot';
+              }));
+              console.log('✅ Refresh solicitado');
+              return;
+            }
+            
+            // Define o slot (apenas se não existir)
+            var slot = googletag.defineSlot(adUnitPath, [[728, 90], [320, 50], [336, 280]], 'top-banner-ad-slot')
+              .addService(googletag.pubads());
+            
+            console.log('✅ Slot definido:', adUnitPath);
+            console.log('   - Tamanhos: [[728, 90], [320, 50], [336, 280]]');
+            console.log('   - Container: top-banner-ad-slot');
+            
+            // Configurações (apenas uma vez)
+            if (!window.gptServicesEnabled) {
+              googletag.pubads().enableSingleRequest();
+              googletag.pubads().collapseEmptyDivs();
+              googletag.enableServices();
+              window.gptServicesEnabled = true;
+              console.log('✅ Google Ad Manager configurado');
+            }
+            
+            console.log('📢 Solicitando anúncio...');
+            
+            // Display do anúncio
+            googletag.display('top-banner-ad-slot');
+            
+            console.log('✅ Display solicitado');
+            console.log('📢 ═══════════════════════════════════════');
+            
+            // Log de eventos (registra apenas uma vez)
+            if (!window.gptEventListenerAdded) {
+              googletag.pubads().addEventListener('slotRenderEnded', function(event) {
+                if (event.slot.getSlotElementId() === 'top-banner-ad-slot') {
+                  console.log('📊 ═══════════════════════════════════════');
+                  console.log('📊 RESULTADO DO ANÚNCIO');
+                  console.log('📊 ═══════════════════════════════════════');
+                  console.log('   - isEmpty:', event.isEmpty);
+                  console.log('   - size:', event.size);
+                  console.log('   - advertiserId:', event.advertiserId);
+                  console.log('   - campaignId:', event.campaignId);
+                  console.log('   - creativeId:', event.creativeId);
+                  console.log('   - lineItemId:', event.lineItemId);
+                  if (event.isEmpty) {
+                    console.warn('⚠️ Nenhum anúncio retornado (slot vazio)');
+                  } else {
+                    console.log('✅ Anúncio renderizado com sucesso!');
+                  }
+                  console.log('📊 ═══════════════════════════════════════');
+                }
+              });
+              window.gptEventListenerAdded = true;
+            }
+          });
+          console.log('✅ Função adicionada ao googletag.cmd');
+        } else {
+          console.log('ℹ️ Slot top-banner já inicializado, pulando.');
+        }
+        
+        console.log('🚀 ═══════════════════════════════════════');
+        console.log('🚀 FIM DO SCRIPT DE ANÚNCIO');
+        console.log('🚀 ═══════════════════════════════════════');
+      </script>
+    </div>
+    <!-- Anúncios serão injetados dinamicamente a cada 3 mensagens do usuário -->
+  </div>
+  <div class="inputbar">
+    <div class="in-left">
+      <button class="ghost" id="emoji"><img src="/assets/happy.svg" alt="emoji" style="width: 24px; height: 24px;"></button>
+      <button class="ghost" id="camera"><img src="/assets/camera.svg" alt="camera" style="width: 24px; height: 24px;"></button>

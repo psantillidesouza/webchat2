@@ -1,0 +1,24 @@
+# Arquivos de ambiente e credenciais
+.env
+.env.local
+.env.*.local
+
+# Backups locais
+*_backup_*.html
+webchat_backup_*.html
+
+# Logs
+*.log
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+
